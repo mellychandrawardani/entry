@@ -1,0 +1,324 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Proyek Entry Data CKG</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+/* Layout: satu kolom sempit seperti studi kasus portofolio. Bagian naratif tanpa kartu, hanya simulasi dan dashboard yang diberi panel. */
+:root{
+  --bg:#f6f8f8;
+  --surface:#ffffff;
+  --fg:#16211f;
+  --muted:#5a6a67;
+  --line:#dbe3e1;
+  --accent:#0d6b63;
+  --accent-soft:#dff1ee;
+  --warn-bg:#fdf1d6;
+  --warn-fg:#7a5200;
+  --bad-bg:#fde5e3;
+  --bad-fg:#9a2a22;
+  --ok-bg:#dff3e4;
+  --ok-fg:#1d6a3a;
+  --font-display:"Space Grotesk",system-ui,sans-serif;
+  --font-body:"Inter",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0f1716;--surface:#16211f;--fg:#e6efed;--muted:#97aaa6;--line:#2a3a37;
+    --accent:#4fc3b6;--accent-soft:#17322f;
+    --warn-bg:#3a2e12;--warn-fg:#f2cd7a;--bad-bg:#3d1a18;--bad-fg:#f5a49d;--ok-bg:#14301f;--ok-fg:#8fd9a8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0f1716;--surface:#16211f;--fg:#e6efed;--muted:#97aaa6;--line:#2a3a37;
+  --accent:#4fc3b6;--accent-soft:#17322f;
+  --warn-bg:#3a2e12;--warn-fg:#f2cd7a;--bad-bg:#3d1a18;--bad-fg:#f5a49d;--ok-bg:#14301f;--ok-fg:#8fd9a8;
+  color-scheme:dark;
+}
+body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:15px;line-height:1.65;
+  padding-block:32px 56px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));}
+.wrap{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:40px}
+h1,h2,h3{font-family:var(--font-display);font-weight:600;margin:0;text-wrap:balance;letter-spacing:-0.01em}
+h1{font-size:clamp(1.7rem,5vw,2.3rem);line-height:1.15}
+h2{font-size:1.25rem;margin-bottom:12px}
+p{margin:0}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:8px}
+.meta{color:var(--muted);margin-top:10px}
+.ph{background:var(--accent-soft);border-bottom:1.5px dashed var(--accent);padding:0 3px;border-radius:2px}
+.badge{display:inline-flex;align-items:center;gap:6px;font-size:12px;padding:4px 10px;border-radius:6px;font-weight:500}
+.b-ok{background:var(--ok-bg);color:var(--ok-fg)}
+.b-warn{background:var(--warn-bg);color:var(--warn-fg)}
+.lead{font-size:1.05rem;max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:0;border-block:1px solid var(--line)}
+.fig{flex:1 1 140px;min-width:0;padding:14px 16px 14px 0}
+.fig+.fig{padding-left:16px;border-left:1px solid var(--line)}
+.fig b{display:block;font-family:var(--font-display);font-size:1.5rem;font-weight:600;font-variant-numeric:tabular-nums}
+.fig span{font-size:13px;color:var(--muted)}
+ul.plain{margin:0;padding-left:1.1rem;display:flex;flex-direction:column;gap:6px;max-width:62ch}
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;border-top:2px solid var(--accent);padding-top:10px;font-size:14px}
+.flow li::before{content:"Langkah " counter(s);display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.flow li b{font-weight:500;display:block}
+.flow li span{color:var(--muted);font-size:13px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.panel-h{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.sub{font-size:13px;color:var(--muted);margin-top:4px}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{font-size:13px;font-weight:500;padding:0;margin-bottom:10px;font-family:var(--font-display)}
+.gr{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px}
+.gr>div{min-width:0}
+label.lb{display:block;font-size:12px;color:var(--muted);margin-bottom:4px}
+input[type=text],input[type=number],input[type=date],select{width:100%;font:inherit;font-size:14px;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;min-height:38px}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+input:disabled{opacity:.5}
+.cnt{font-size:11px;color:var(--muted);text-align:right;margin-top:2px}
+.chk{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted);margin-top:4px}
+.svc{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.svc:first-of-type{border-top:0}
+.svc button{font:inherit;font-size:12px;padding:5px 12px;border-radius:6px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer;min-width:84px}
+.svc button.on{background:var(--accent);color:var(--bg)}
+.bar-track{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.bar-fill{height:8px;background:var(--accent);width:0;transition:width .2s}
+#res{border-radius:8px;padding:10px 12px;font-size:14px}
+#res ul{margin:6px 0 0;padding-left:1.1rem}
+.note{font-size:12px;color:var(--muted)}
+.dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+.dash>div{min-width:0}
+.dash h3{font-size:.95rem;margin-bottom:10px}
+.hb{display:grid;gap:8px 10px;align-items:center;font-size:12px}
+.hb .t{color:var(--muted);min-width:0;overflow-wrap:anywhere}
+.hb .tr{height:10px;background:var(--line);border-radius:3px}
+.hb .tr i{display:block;height:10px;background:var(--accent);border-radius:3px}
+.hb .v{font-variant-numeric:tabular-nums;text-align:right}
+#daily{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--line)}
+#daily div{flex:1;min-width:0;background:var(--accent);border-radius:2px 2px 0 0;opacity:.85}
+.axis{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:13px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
+.foot{border-top:1px solid var(--line);padding-top:16px;font-size:13px;color:var(--muted);max-width:62ch}
+</style>
+
+<main class="wrap">
+
+<header>
+  <p class="eyebrow">Studi kasus · Entry data</p>
+  <h1>Entry data program cek kesehatan gratis</h1>
+  <p class="meta">Operator entry data · Puskesmas Lontar, Surabaya · 21 September 2026 sampai sekarang</p>
+  <p style="margin-top:14px"><span class="badge b-ok">Data peserta dirahasiakan</span></p>
+</header>
+
+<section>
+  <p class="lead">Saya memindahkan hasil pemeriksaan peserta cek kesehatan gratis ke sistem digital, lalu memastikan setiap data lengkap, benar, dan siap direkap untuk laporan puskesmas. Karena data kesehatan bersifat rahasia, halaman ini memakai contoh fiktif untuk menunjukkan cara saya bekerja.</p>
+</section>
+
+<section class="figs" aria-label="Ringkasan angka">
+  <div class="fig"><b>6.000</b><span>data diinput sampai saat ini</span></div>
+  <div class="fig"><b>100</b><span>rata-rata per hari</span></div>
+  <div class="fig"><b>Berjalan</b><span>sejak 21 September 2026</span></div>
+</section>
+
+<section aria-labelledby="tl-h">
+  <h2 id="tl-h">Perjalanan program</h2>
+  <div class="bar-track"><div class="bar-fill" id="tlbar"></div></div>
+  <div class="axis"><span>21 Sep 2026</span><span>20 Mar 2027</span></div>
+  <p class="note" id="tlnote" style="margin-top:8px"></p>
+</section>
+
+<section>
+  <h2>Tanggung jawab</h2>
+  <ul class="plain">
+    <li>Menginput data peserta, pemeriksaan mandiri, dan hasil pelayanan tenaga kesehatan ke website program.</li>
+    <li>Mengecek ulang entri terhadap formulir dan memperbaiki salah ketik.</li>
+    <li>Memastikan seluruh pemeriksaan mandiri peserta terisi lengkap.</li>
+    <li>Menjaga kerahasiaan data peserta selama dan setelah bertugas.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Alur kerja</h2>
+  <ol class="flow">
+    <li><b>Terima formulir</b><span>Formulir dari pemeriksaan di lapangan</span></li>
+    <li><b>Entry ke website</b><span>Data peserta, pemeriksaan mandiri, pelayanan nakes</span></li>
+    <li><b>Cek ulang</b><span>Cocokkan dengan formulir, perbaiki kesalahan</span></li>
+    <li><b>Rekap</b><span>Laporan jumlah dan kelengkapan</span></li>
+  </ol>
+</section>
+
+<section class="panel" aria-labelledby="sim-h">
+  <div class="panel-h">
+    <div>
+      <h2 id="sim-h" style="margin:0">Simulasi form entry</h2>
+      <p class="sub">Tiruan alur kerja, bukan tampilan resmi website CKG. Coba ubah isian atau kosongkan satu kolom.</p>
+    </div>
+    <span class="badge b-warn">Data fiktif, bukan data asli</span>
+  </div>
+
+  <fieldset>
+    <legend>1. Data peserta</legend>
+    <div class="gr">
+      <div>
+        <label class="lb" for="nik">NIK</label>
+        <input id="nik" type="text" inputmode="numeric" maxlength="16" value="0000000000000001">
+        <p class="cnt" id="nikc"></p>
+        <label class="chk"><input id="nonik" type="checkbox"> Tidak punya NIK</label>
+      </div>
+      <div><label class="lb" for="nama">Nama lengkap</label><input id="nama" type="text" value="Peserta Contoh 001"></div>
+      <div><label class="lb" for="dob">Tanggal lahir</label><input id="dob" type="date" value="1980-05-17"></div>
+      <div><label class="lb" for="jk">Jenis kelamin</label><select id="jk"><option value="">Pilih jenis kelamin</option><option selected>Perempuan</option><option>Laki-laki</option></select></div>
+      <div><label class="lb" for="hp">No. WhatsApp aktif (+62)</label><input id="hp" type="text" inputmode="numeric" value="81200000000"></div>
+      <div><label class="lb" for="tglp">Tanggal pemeriksaan</label><input id="tglp" type="date" value="2026-12-02"></div>
+    </div>
+  </fieldset>
+
+  <fieldset>
+    <legend>2. Pemeriksaan mandiri <span id="mc" class="note"></span></legend>
+    <div id="mlist"></div>
+  </fieldset>
+
+  <fieldset>
+    <legend>3. Pelayanan tenaga kesehatan</legend>
+    <div class="gr">
+      <div><label class="lb" for="bb">Berat badan (kg)</label><input id="bb" type="number" value="62"></div>
+      <div><label class="lb" for="tbd">Tinggi badan (cm)</label><input id="tbd" type="number" value="160"></div>
+      <div><label class="lb" for="sis">Tekanan darah: sistolik</label><input id="sis" type="number" value="120"></div>
+      <div><label class="lb" for="dia">Tekanan darah: diastolik</label><input id="dia" type="number" value="80"></div>
+      <div><label class="lb" for="gda">Gula darah</label><input id="gda" type="number" value="98"></div>
+    </div>
+    <div id="anak" hidden style="margin-top:14px">
+      <p class="note" style="margin-bottom:8px">Khusus anak (usia di bawah 18 tahun)</p>
+      <div class="gr">
+        <div><label class="lb" for="tel">Pemeriksaan telinga</label><select id="tel"><option>Normal</option><option>Ada kelainan</option></select></div>
+        <div><label class="lb" for="mul">Pemeriksaan mulut</label><select id="mul"><option>Normal</option><option>Ada kelainan</option></select></div>
+      </div>
+    </div>
+  </fieldset>
+
+  <div>
+    <div class="panel-h" style="margin-bottom:8px"><strong style="font-family:var(--font-display);font-weight:600;font-size:14px">Hasil cek entry</strong><span id="usia" class="note"></span></div>
+    <div class="bar-track"><div class="bar-fill" id="pb"></div></div>
+    <p class="note" id="pt" style="margin:6px 0 10px"></p>
+    <div id="res" role="status"></div>
+    <p class="note" style="margin-top:10px">Ubah tanggal lahir ke tahun 2018 untuk melihat bagian anak. Validasi hanya mengecek kelengkapan dan kewajaran pengetikan, bukan menilai kondisi kesehatan.</p>
+  </div>
+</section>
+
+<section class="panel" aria-labelledby="dash-h">
+  <div class="panel-h">
+    <div>
+      <h2 id="dash-h" style="margin:0">Rekap entry</h2>
+      <p class="sub">Total entry dan rata-rata per hari berasal dari pekerjaan saya. Rincian di bawahnya (grafik harian, usia, kendala) adalah contoh ilustrasi.</p>
+    </div>
+    <span class="badge b-warn">Rincian berupa ilustrasi</span>
+  </div>
+
+  <div class="figs" style="border-block:1px solid var(--line)">
+    <div class="fig"><b id="m1"></b><span>total entry</span></div>
+    <div class="fig"><b id="m2"></b><span>rata-rata per hari</span></div>
+    <div class="fig"><b id="m4"></b><span>perlu cek ulang</span></div>
+  </div>
+
+  <div>
+    <h3 style="font-size:.95rem;margin-bottom:10px">Entry per hari kerja</h3>
+    <div id="daily" role="img" aria-label="Grafik batang jumlah entry per hari selama 60 hari kerja"></div>
+    <div class="axis"><span>Hari kerja ke-1</span><span>ke-30</span><span>ke-60</span></div>
+    <p class="note" id="dnote" style="margin-top:6px"></p>
+  </div>
+
+  <div class="dash">
+    <div><h3>Sebaran kelompok usia</h3><div class="hb" id="age" style="grid-template-columns:minmax(96px,130px) 1fr 36px"></div></div>
+    <div><h3>Kendala saat cek ulang (jumlah entri)</h3><div class="hb" id="err" style="grid-template-columns:minmax(90px,150px) 1fr 28px"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Keterampilan</h2>
+  <div class="chips">
+    <span class="chip">Ketelitian</span>
+    <span class="chip">Validasi data</span>
+    <span class="chip">Menjaga kerahasiaan</span>
+    <span class="chip">Disiplin target</span>
+    <span class="chip ph" style="border-style:dashed">[tools lain, misalnya Excel]</span>
+  </div>
+</section>
+
+<p class="foot">Seluruh data pasien bersifat rahasia dan tidak ditampilkan di halaman ini. Semua contoh dibuat sendiri sebagai ilustrasi. Surat keterangan kerja tersedia atas permintaan.</p>
+
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var svc=['Demografi dewasa perempuan','Faktor risiko hati','Penapisan risiko kanker paru','Faktor risiko TB (mandiri)','Faktor risiko kanker usus','Tingkat aktivitas fisik','Hasil perilaku merokok','Kesehatan jiwa dewasa','Kanker leher rahim'];
+var done=svc.map(function(){return true});
+done[8]=false;
+function draw(){
+  var h='';
+  svc.forEach(function(s,i){h+='<div class="svc"><span>'+s+'</span><button type="button" data-i="'+i+'" class="'+(done[i]?'on':'')+'">'+(done[i]?'Selesai':'Input data')+'</button></div>'});
+  $('mlist').innerHTML=h;
+  $('mlist').querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){var i=+b.getAttribute('data-i');done[i]=!done[i];draw();chk()})});
+}
+function pd(v){var d=new Date(v);return isNaN(d)?null:d}
+function chk(){
+  var e=[],nonik=$('nonik').checked;
+  $('nik').disabled=nonik;
+  $('nikc').textContent=nonik?'':($('nik').value.length+'/16');
+  var dob=pd($('dob').value),tp=pd($('tglp').value),today=new Date(),age=null;
+  if(dob&&tp){age=tp.getFullYear()-dob.getFullYear();var m=tp.getMonth()-dob.getMonth();if(m<0||(m===0&&tp.getDate()<dob.getDate()))age--}
+  var anak=age!==null&&age>=0&&age<18;
+  $('anak').hidden=!anak;
+  $('usia').textContent=(age!==null&&age>=0)?('Usia saat diperiksa: '+age+' tahun'):'';
+  var n=done.filter(Boolean).length;
+  $('mc').textContent='('+n+'/9 selesai)';
+  var req=['nama','dob','jk','hp','tglp','bb','tbd','sis','dia','gda'];
+  var f=req.filter(function(i){return $(i).value.toString().trim()!==''}).length;
+  var tot=req.length+1+9,got=f+((nonik||$('nik').value.length===16)?1:0)+n;
+  var p=Math.round(got/tot*100);
+  $('pb').style.width=p+'%';
+  $('pt').textContent='Kelengkapan keseluruhan: '+p+'%';
+  if(!nonik&&!/^\d{16}$/.test($('nik').value.trim()))e.push('NIK harus 16 digit angka, atau centang "Tidak punya NIK"');
+  if($('nama').value.trim()==='')e.push('Nama lengkap belum diisi');
+  if(!dob)e.push('Tanggal lahir belum diisi');else if(dob>today)e.push('Tanggal lahir tidak boleh di masa depan');
+  if($('jk').value==='')e.push('Jenis kelamin belum dipilih');
+  if(!/^8\d{8,11}$/.test($('hp').value.trim()))e.push('No. WhatsApp tidak wajar (tulis tanpa 0 di depan, setelah +62)');
+  if(!tp)e.push('Tanggal pemeriksaan belum diisi');
+  if(dob&&tp&&tp<dob)e.push('Tanggal pemeriksaan lebih awal dari tanggal lahir');
+  var bb=+$('bb').value,tb=+$('tbd').value,s=+$('sis').value,d=+$('dia').value,g=+$('gda').value;
+  if(!(bb>=2&&bb<=300))e.push('Berat badan di luar kisaran wajar (2 sampai 300 kg)');
+  if(!(tb>=40&&tb<=220))e.push('Tinggi badan di luar kisaran wajar (40 sampai 220 cm)');
+  if(!(s>=70&&s<=250))e.push('Sistolik di luar kisaran wajar (70 sampai 250)');
+  if(!(d>=40&&d<=150))e.push('Diastolik di luar kisaran wajar (40 sampai 150)');
+  if(s<=d)e.push('Sistolik harus lebih besar dari diastolik');
+  if(!(g>=40&&g<=600))e.push('Gula darah di luar kisaran wajar (40 sampai 600)');
+  if(n<9)e.push('Pemeriksaan mandiri baru '+n+' dari 9 yang selesai');
+  var r=$('res');
+  if(e.length){r.style.background='var(--bad-bg)';r.style.color='var(--bad-fg)';r.innerHTML='Perlu dicek ulang dengan formulir:<ul>'+e.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>'}
+  else{r.style.background='var(--ok-bg)';r.style.color='var(--ok-fg)';r.textContent='Lolos validasi, siap disimpan.'}
+}
+document.querySelectorAll('#sim-h ~ *, section.panel input, section.panel select').forEach(function(){});
+['nik','nonik','nama','dob','jk','hp','tglp','bb','tbd','sis','dia','gda'].forEach(function(i){$(i).addEventListener('input',chk);$(i).addEventListener('change',chk)});
+draw();chk();
+
+var wk=[-6,4,10,2,-10],vr=[-4,2,6,0,-2,4,8,-6,2,0,-4,2];
+var d=[];for(var i=0;i<60;i++){d.push(100+wk[i%5]+vr[Math.floor(i/5)])}
+var diff=6000-d.reduce(function(a,b){return a+b},0);
+for(var k=0;diff!==0;k++){var sg=diff>0?1:-1;d[(k*7)%60]+=sg;diff-=sg}
+var tot=d.reduce(function(a,b){return a+b},0),mx=Math.max.apply(null,d);
+var errs=[['Pemeriksaan mandiri belum lengkap',104],['Tidak ada NIK / NIK tidak valid',96],['Tanggal lahir salah ketik',34]];
+var et=errs.reduce(function(a,b){return a+b[1]},0);
+var nf=new Intl.NumberFormat('id-ID');
+$('m1').textContent=nf.format(tot);
+$('m2').textContent=nf.format(Math.round(tot/d.length));
+$('m4').textContent=(Math.round(et/tot*1000)/10).toString().replace('.',',')+'%';
+$('daily').innerHTML=d.map(function(v,i){return '<div title="Hari kerja ke-'+(i+1)+': '+v+' entry" style="height:'+(v/mx*100)+'%"></div>'}).join('');
+$('dnote').textContent='Tinggi batang sebanding dengan jumlah entry per hari kerja.';
+function hb(id,rows,max){$(id).innerHTML=rows.map(function(r){return '<span class="t">'+r[0]+'</span><div class="tr"><i style="width:'+(r[1]/max*100)+'%"></i></div><span class="v">'+r[2]+'</span>'}).join('')}
+hb('age',[['BBL',1,'1%'],['Balpras (1–6)',6,'6%'],['Remaja (7–18)',38,'38%'],['Dewasa (19–59)',42,'42%'],['Lansia (>59)',13,'13%']],50);
+hb('err',errs.map(function(x){return [x[0],x[1],x[1]]}),104);
+var st=new Date(2026,8,21),en=new Date(2027,2,20),now=new Date();
+var tt=Math.round((en-st)/864e5)+1,el=Math.min(tt,Math.max(1,Math.floor((now-st)/864e5)+1));
+$('tlbar').style.width=(el/tt*100)+'%';
+$('tlnote').textContent=el>=tt?('Program selesai setelah '+tt+' hari.'):('Hari ke-'+el+' dari '+tt+' ('+Math.round(el/tt*100)+'%).');
+})();
+</script>
+
+</body></html>
